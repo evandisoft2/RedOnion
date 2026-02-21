@@ -1,43 +1,29 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <ProjectGuid>{F590B1DB-8F33-4986-8383-180952D63CDA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>Kerbalua</RootNamespace>
+    <AssemblyName>Kerbalua</AssemblyName>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <KerbalLibs Condition=" '$(KerbalLibs)' == '' And '$(OS)' == 'Windows_NT' And Exists('$(SolutionDir)\ksp')">$(SolutionDir)\ksp\KSP_x64_Data\Managed</KerbalLibs>
     <KerbalLibs Condition=" '$(KerbalLibs)' == '' And '$(OS)' != 'Windows_NT' And Exists('$(SolutionDir)\ksp')">$(SolutionDir)\ksp\KSP_Data\Managed</KerbalLibs>
     <KerbalLibs Condition=" '$(KerbalLibs)' == '' And '$(OS)' == 'Windows_NT' ">C:\Program Files (x86)\Steam\steamapps\common\Kerbal Space Program\KSP_x64_Data\Managed</KerbalLibs>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{F590B1DB-8F33-4986-8383-180952D63CDA}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <RootNamespace>Kerbalua</RootNamespace>
-    <AssemblyName>Kerbalua</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile />
-    <ReleaseVersion>0.4.0</ReleaseVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug</OutputPath>
     <DefineConstants>DEBUG;</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <ConsolePause>false</ConsolePause>
-    <NoWarn>3021</NoWarn>
-    <Prefer32Bit>false</Prefer32Bit>
     <NoStdLib>true</NoStdLib>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release</OutputPath>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <ConsolePause>false</ConsolePause>
-    <NoWarn>3021</NoWarn>
     <Prefer32Bit>false</Prefer32Bit>
-    <NoStdLib>true</NoStdLib>
+    <WarningLevel>4</WarningLevel>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>false</Deterministic>
   </PropertyGroup>
+
   <ItemGroup>
+    <PackageReference Include="Antlr4.Runtime.Standard" Version="4.7.1.1" />
+    <PackageReference Include="MunSharp" Version="2.0.0" />
+  <!-- Use SDK implicit compile items (do not add explicit Compile entries) -->
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(KerbalLibs)\UnityEngine.CoreModule.dll</HintPath>
       <Private>False</Private>
@@ -53,9 +39,6 @@
     <Reference Include="Assembly-CSharp-firstpass">
       <HintPath>$(KerbalLibs)\Assembly-CSharp-firstpass.dll</HintPath>
       <Private>False</Private>
-    </Reference>
-    <Reference Include="Antlr4.Runtime.Standard">
-      <HintPath>..\packages\Antlr4.Runtime.Standard.4.7.1.1\lib\net35\Antlr4.Runtime.Standard.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Security">
       <HintPath>$(KerbalLibs)\Mono.Security.dll</HintPath>
@@ -77,40 +60,18 @@
       <HintPath>$(KerbalLibs)\System.Xml.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="MunSharp">
-      <HintPath>..\packages\MunSharp.2.0.0\lib\net35\MunSharp.dll</HintPath>
-    </Reference>
   </ItemGroup>
+
+  <!-- Explicitly include Kerbalua sources (disable SDK default includes above) -->
   <ItemGroup>
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaBaseListener.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaBaseVisitor.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaLexer.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaListener.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaParser.cs" />
-    <Compile Include="Kerbalua\Completion\Grammar\IncompleteLuaVisitor.cs" />
-    <Compile Include="Kerbalua\Completion\ProcessedIncompleteVar.cs" />
-    <Compile Include="Kerbalua\Completion\LuaIntellisenseException.cs" />
-    <Compile Include="Kerbalua\Parsing\IncompleteLuaParsing.cs" />
+    <Compile Include="Kerbalua\CommonAPI\**\*.cs" />
+    <Compile Include="Kerbalua\Completion\**\*.cs" />
+    <Compile Include="Kerbalua\Parsing\**\*.cs" />
+    <Compile Include="Kerbalua\ParseLua.cs" />
     <Compile Include="Kerbalua\Scripting\KerbaluaScript.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionOperation.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionOperations.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionReflectionUtil.cs" />
-    <Compile Include="Kerbalua\Parsing\AnyErrorsListener.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\TableCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\CompletionObject.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\InstanceCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\RuntimeTypeCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\StaticCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\CompletableCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\HasProxyCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\InstanceStaticCompletion.cs" />
-    <Compile Include="Kerbalua\Completion\MoonSharpIntellisense.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\MoonSharpCompletable.cs" />
-    <Compile Include="Kerbalua\Completion\CompletionTypes\EnumCompletion.cs" />
-    <Compile Include="Kerbalua\CommonAPI\CommonAPIMetatable.cs" />
-    <Compile Include="Kerbalua\CommonAPI\CommonAPITable.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+
   <ItemGroup>
     <None Include="packages.config" />
     <None Include="Kerbalua\Completion\Grammar\regenerate.sh" />
@@ -127,7 +88,7 @@
     <None Include="Development.md" />
     <None Include="README.md" />
   </ItemGroup>
-  <ItemGroup />
+
   <ItemGroup>
     <ProjectReference Include="..\RedOnion.UI\RedOnion.UI.csproj">
       <Project>{034c16ab-d16e-4afe-9837-812499ee2f3d}</Project>
@@ -142,18 +103,5 @@
       <Name>MunOS</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
-  <ItemGroup>
-    <Folder Include="Kerbalua\CommonAPI\" />
-  </ItemGroup>
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <ProjectExtensions>
-    <MonoDevelop>
-      <Properties>
-        <Policies>
-          <DotNetNamingPolicy ResourceNamePolicy="FileFormatDefault" DirectoryNamespaceAssociation="Hierarchical" />
-        </Policies>
-      </Properties>
-    </MonoDevelop>
-  </ProjectExtensions>
+
 </Project>
